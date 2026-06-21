@@ -1,0 +1,13 @@
+[project]
+name = "kindle-send"
+version = "1.0.0"
+description = "A native macOS Send to Kindle alternative"
+requires-python = ">=3.10"
+dependencies = [
+    "PySide6>=6.5",
+    "rsa>=4.9",
+    "requests>=2.28",
+]
+
+[project.scripts]
+kindle-send = "gui.app:main"
