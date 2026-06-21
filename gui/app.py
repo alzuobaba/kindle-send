@@ -192,7 +192,7 @@ def main():
     app = QApplication(sys.argv)
     app.setApplicationName("Send to Kindle")
     app.setOrganizationName("KindleSend")
-    app.setApplicationVersion("1.0.0")
+    app.setApplicationVersion("1.2.0")
 
     # 应用图标
     icon_path = os.path.join(project_root, "resources", "icon.icns")

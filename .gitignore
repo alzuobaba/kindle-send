@@ -2,8 +2,6 @@
 __pycache__/
 *.py[cod]
 *.egg-info/
-dist/
-build/
 .eggs/
 *.egg
 .venv/
@@ -17,6 +15,11 @@ venv/
 .idea/
 .vscode/
 *.swp
+
+# Build
+dist/
+build/
+*.spec
 
 # Project config (user-specific)
 resources/icon.iconset/

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+<key>AMDocumentVersion</key><string>2</string>
+<key>actions</key>
+<array>
+<dict>
+<key>action</key>
+<dict>
+<key>AMAccepts</key>
+<dict>
+<key>Container</key><string>List</string>
+<key>Optional</key><false/>
+<key>Types</key><array><string>public.file-url</string></array>
+</dict>
+<key>ActionBundlePath</key><string>/System/Library/Automator/Run Shell Script.action</string>
+<key>ActionName</key><string>Run Shell Script</string>
+<key>ActionParameters</key>
+<dict>
+<key>COMMAND_STRING</key>
+<string>for f in "$@"; do
+    /Applications/Send\ to\ Kindle.app/Contents/MacOS/SendToKindle --send "$f" &amp;
+done</string>
+<key>INPUT_SOURCE_TYPE</key><integer>1</integer>
+<key>inputFieldType</key><string>Paths</string>
+</dict>
+<key>BundleIdentifier</key><string>com.apple.Automator.RunShellScript</string>
+</dict>
+<key>actionIdentifier</key><string>com.apple.Automator.RunShellScript</string>
+<key>isViewVisible</key><true/>
+<key>parameters</key>
+<dict>
+<key>COMMAND_STRING</key>
+<string>PROJECT="/Volumes/Samsung PSSD T7 Shield Media/kindle/sendtokindle"</string>
+</dict>
+<key>width</key><real>600</real>
+</dict>
+</array>
+<key>inputType</key><string>files</string>
+<key>interactionLevel</key><string>background</string>
+<key>outputType</key><string>files</string>
+<key>targetApplication</key><string>com.apple.finder</string>
+<key>workflowType</key><string>AMQuickActionWorkflow</string>
+</dict>
+</plist>

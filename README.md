@@ -4,69 +4,85 @@
 
 ## 特性
 
-- ✅ 原生 macOS 界面 (PySide6)
+- ✅ 原生 macOS 界面 (PySide6 + Fusion 风格)
 - ✅ 拖拽文件到窗口直接发送
-- ✅ 批量文件队列发送
-- ✅ 支持 PDF / EPUB / DOCX / TXT / RTF / HTML / 图片格式
-- ✅ 自动选取 Kindle 设备
-- ✅ 实时进度显示 + macOS 通知
-- ✅ 发送历史记录
-- ✅ 多个 Kindle 设备同时发送
+- ✅ 批量多选发送 + 右键菜单
+- ✅ 支持 PDF / EPUB / DOCX / TXT / RTF / HTML / 图片
+- ✅ 自动识别 Kindle 设备（竖排列表）
+- ✅ 同时添加到云端图书馆
+- ✅ 暗色/亮色主题自动跟随系统
+- ✅ 自动记住设备选择、作者等设置
+- ✅ 最近发送记录面板
+- ✅ Finder 右键快速发送 (CLI + Quick Action)
 - ✅ 200MB 大文件支持（比邮箱方式更稳定）
 
 ## 快速开始
 
 ```bash
-# 1. 进入项目目录
-cd sendtokindle
+# 1. 安装依赖
+uv venv --python 3.13
+uv pip install PySide6 rsa requests
 
-# 2. 创建虚拟环境并安装依赖
-uv venv
-uv pip install -e .
-
-# 3. 启动
+# 2. 启动
 uv run python3 gui/app.py
+
+# 3. 登录 → 拖文件 → 发送
 ```
+
+## 打包独立 .app
+
+```bash
+# 一步构建 (83MB 自包含 .app)
+uv run python3 setup.py
+
+# 构建并安装到 /Applications
+uv run python3 setup.py install
+```
+
+无需 Python 环境即可运行。支持 arm64 (Apple Silicon) 和 x86_64 (Intel)。
 
 ## 首次使用
 
 1. 启动应用
-2. 点击菜单栏 **账户 → 登录 Amazon**
+2. 点击菜单 **账户 → 登录 Amazon**
 3. 浏览器中打开 Amazon 登录页，完成登录
-4. 复制浏览器地址栏的 URL 粘贴回应用
+4. 复制浏览器地址栏的完整 URL 粘贴回应用
 5. 自动注册设备，开始发送文件
 
-## 打包为 .app
+## Finder 右键发送
+
+安装 Quick Action 后，在 Finder 中右键文件 → **快速操作 → Send to Kindle**：
 
 ```bash
-# 安装 py2app
-uv pip install py2app
-
-# 打包
-uv run python3 setup.py py2app
-
-# 在 dist/Send to Kindle.app 找到应用
-open dist/Send to Kindle.app
+# 双击安装
+open resources/Send\ to\ Kindle.workflow
 ```
 
-## 手动打包
+或在系统设置中 **键盘 → 键盘快捷键 → 服务** 中启用。
+
+## CLI 命令
 
 ```bash
-mkdir -p dist/Send\ to\ Kindle.app/Contents/MacOS
-mkdir -p dist/Send\ to\ Kindle.app/Contents/Resources
+# 发送文件到所有 Kindle 设备
+uv run python3 -m kindle.cli send file.pdf file2.epub
 
-# 复制 Python 启动脚本
-cat > dist/Send\ to\ Kindle.app/Contents/MacOS/SendToKindle << 'EOF'
-#!/bin/bash
-DIR="$(cd "$(dirname "$0")/../Resources" && pwd)"
-cd "$DIR"
-exec /usr/bin/python3 -m gui.app
-EOF
+# 列出已注册的设备
+uv run python3 -m kindle.cli devices
+```
 
-chmod +x dist/Send\ to\ Kindle.app/Contents/MacOS/SendToKindle
+## 项目结构
 
-# 复制资源
-cp -r gui kindle resources dist/Send\ to\ Kindle.app/Contents/Resources/
+```
+├── kindle/           # 核心协议库 (OAuth2 / RSA 签名 / API)
+├── gui/              # 图形界面 (PySide6)
+│   ├── app.py        # 入口
+│   ├── main_window.py
+│   ├── workers.py    # 后台线程
+│   ├── settings_dialog.py
+│   └── history.py    # 发送历史 + 设置持久化
+├── resources/        # 图标
+├── setup.py          # PyInstaller 构建脚本
+└── pyproject.toml
 ```
 
 ## 技术原理
